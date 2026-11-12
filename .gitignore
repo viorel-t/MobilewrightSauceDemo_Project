@@ -1,0 +1,17 @@
+# Dependinte instalate (Mobilewright)
+node_modules/
+
+# Rezultate si rapoarte
+/test-results/
+/playwright-report/
+/mobilewright-report/
+/allure-results/
+/allure-report/
+
+# Aplicatia Android descarcata
+/apps/*.apk
+
+/ Configuratia locala si secrete
+.env
+.env.*
+!.env.example
