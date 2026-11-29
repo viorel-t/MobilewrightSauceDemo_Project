@@ -6,6 +6,7 @@ export default defineConfig({
 
   bundleId: 'com.saucelabs.mydemoapp.android',
   deviceId: 'Pixel_8',
+  
 
   workers: 1,
   timeout: 60_000,
