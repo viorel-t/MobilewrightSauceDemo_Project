@@ -14,5 +14,9 @@ export class ProductDetailsPage {
 
     pretProdus(pret: string) {
         return this.screen.getByText(pret, { exact: true });
+    }
+
+    async revinoLaCatalog() {
+        await this.screen.pressButton('BACK');
     }    
 }

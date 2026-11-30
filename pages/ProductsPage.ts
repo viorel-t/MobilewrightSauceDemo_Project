@@ -25,4 +25,34 @@ export class ProductsPage {
       .nth(index)
       .tap();
   }
+
+  async sorteazaDupaNumeDescrescator() {
+    await this.screen
+      .getByTestId('com.saucelabs.mydemoapp.android:id/sortIV')
+      .tap();
+
+    await this.screen
+      .getByText('Name - Descending', { exact: true })
+      .tap();
+  }
+
+  async sorteazaDupaNumeCrescator() {
+    await this.screen
+      .getByTestId('com.saucelabs.mydemoapp.android:id/sortIV')
+      .tap();
+
+    await this.screen
+      .getByText('Name - Ascending', { exact: true })
+      .tap();
+  }
+
+  async sorteazaDupaPretDescrescator() {
+    await this.screen
+      .getByTestId('com.saucelabs.mydemoapp.android:id/sortIV')
+      .tap();
+
+    await this.screen
+      .getByText('Price - Descending', { exact: true })
+      .tap();
+  }  
 }
