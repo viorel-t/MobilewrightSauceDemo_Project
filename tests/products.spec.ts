@@ -235,3 +235,40 @@ test('Sortare dupa pret crescator verifica primele doua produse', async ({ scree
   });
 
 });
+
+
+test('Derularea catalogului afiseaza produse din afara ecranului', async ({ screen }) => {
+  test.setTimeout(180_000);
+  
+  const catalog = new ProductsPage(screen);
+  const numeProdus = 'Test.allTheThings() T-Shirt (purple)';
+  const produsCautat = catalog.produsDupaNume(numeProdus);
+
+  await allure.description(
+    'Verifica daca un produs aflat initial in afara ecranului ' +
+    'devine vizibil dupa derularea catalogului.'
+  );
+  await allure.feature('Catalog produse');
+  await allure.story('Derularea catalogului');
+  await allure.severity('normal');
+
+  await allure.step('Verifica starea initiala a catalogului', async () => {
+    await expect(catalog.titluCatalog()).toBeVisible();
+    await expect(catalog.titluProdus()).toBeVisible();
+    await expect(produsCautat).not.toBeVisible();
+  });
+
+  await allure.step('Deruleaza pana la produsul cautat', async () => {
+    const numarMaximDerulari = 10;
+
+    for (let i = 0; i < numarMaximDerulari; i++) {
+      if (await produsCautat.isVisible()) {
+        break;
+      }
+
+      await catalog.deruleazaCatalogul();
+    }
+
+    await expect(produsCautat).toBeVisible();
+  });
+});

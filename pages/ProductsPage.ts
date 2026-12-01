@@ -54,5 +54,14 @@ export class ProductsPage {
     await this.screen
       .getByText('Price - Descending', { exact: true })
       .tap();
-  }  
+  }
+
+  produsDupaNume(nume: string) {
+    return this.screen.getByText(nume, { exact: true });
+  }
+
+  async deruleazaCatalogul() {
+    await this.screen.swipe('up');
+  }
+
 }
