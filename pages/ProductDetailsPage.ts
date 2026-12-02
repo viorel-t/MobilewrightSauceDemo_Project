@@ -8,6 +8,10 @@ export class ProductDetailsPage {
         .getByTestId('com.saucelabs.mydemoapp.android:id/cartBt');
     }
 
+    async adaugaInCos() {
+        await this.butonAdaugaInCos().tap();
+    }
+
     numeProdus(nume: string) {
         return this.screen.getByText(nume, { exact: true });
     }
