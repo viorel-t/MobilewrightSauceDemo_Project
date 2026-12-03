@@ -67,3 +67,49 @@ test('Produsul adaugat apare in cos cu nume si pret corect', async ({ screen }) 
     await expect(cos.cantitateProdus()).toHaveText('1');
   });
 });
+
+test('Userul poate adauga trei bucati din acelasi produs', async ({ screen }) => {
+  test.setTimeout(180_000);
+  
+  const catalog = new ProductsPage(screen);
+  const produs = new ProductDetailsPage(screen);
+  const cos = new CartPage(screen);
+
+  await allure.description(
+    'Pornind de la un cos gol, selecteaza cantitatea 3 in detalii ' +
+    'si verifica produsul si cantitatea din cos.'
+  );
+  await allure.feature('Cos cumparaturi');
+  await allure.story('Adaugare mai multe bucati');
+  await allure.severity('critical');
+
+  await expect(catalog.titluCatalog()).toBeVisible();
+
+  const numeAsteptat = await catalog.titluProdus(0).getText();
+  const pretAsteptat = await catalog.pretProdus(0).getText();
+
+  await allure.step('Deschide detaliile produsului', async () => {
+    await catalog.deschideProdus(0);
+    await expect(produs.butonAdaugaInCos()).toBeVisible();
+    await expect(produs.cantitateProdus()).toHaveText('1');
+  });
+
+  await allure.step('Selecteaza trei bucati', async () => {
+    await produs.maresteCantitatea();
+    await expect(produs.cantitateProdus()).toHaveText('2');
+
+    await produs.maresteCantitatea();
+    await expect(produs.cantitateProdus()).toHaveText('3');
+  });
+
+  await allure.step('Adauga produsul si deschide cosul', async () => {
+    await produs.adaugaInCos();
+    await cos.deschideCosul();
+  });
+
+  await allure.step('Verifica produsul si cantitatea din cos', async () => {
+    await expect(cos.numeProdus(numeAsteptat)).toBeVisible();
+    await expect(cos.pretProdus(pretAsteptat)).toBeVisible();
+    await expect(cos.cantitateProdus()).toHaveText('3');
+  });
+});

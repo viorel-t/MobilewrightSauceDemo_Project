@@ -22,5 +22,17 @@ export class ProductDetailsPage {
 
     async revinoLaCatalog() {
         await this.screen.pressButton('BACK');
-    }    
+    }
+
+    cantitateProdus() {
+        return this.screen.getByTestId(
+            'com.saucelabs.mydemoapp.android:id/noTV'
+        );
+    }
+
+    async maresteCantitatea() {
+        await this.screen
+            .getByTestId('com.saucelabs.mydemoapp.android:id/plusIV')
+            .tap();
+    }
 }
