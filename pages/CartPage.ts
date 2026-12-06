@@ -14,7 +14,7 @@ export class CartPage {
   }
 
   numeProdus(nume: string) {
-    return this.screen.getByText(nume, { exact: true });
+    return this.screen.getByRole('text', { name: nume });
   }
 
   pretProdus(pret: string) {
@@ -26,5 +26,14 @@ export class CartPage {
         .getByTestId('com.saucelabs.mydemoapp.android:id/noTV')
         .nth(index);
   }
-  
+
+  nrProduse() {
+    return this.screen
+        .getByTestId('com.saucelabs.mydemoapp.android:id/itemsTV');
+  }
+
+  async deruleazaCosul() {
+    await this.screen.swipe('up');
+  }
+
 }

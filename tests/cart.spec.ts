@@ -30,8 +30,8 @@ test('Cosul fara produse afiseaza mesajul de cos gol', async ({ screen }) => {
   });
 });
 
+
 test('Produsul adaugat apare in cos cu nume si pret corect', async ({ screen }) => {
-  test.setTimeout(180_000);
   
   const catalog = new ProductsPage(screen);
   const produs = new ProductDetailsPage(screen);
@@ -68,8 +68,8 @@ test('Produsul adaugat apare in cos cu nume si pret corect', async ({ screen }) 
   });
 });
 
+
 test('Userul poate adauga trei bucati din acelasi produs', async ({ screen }) => {
-  test.setTimeout(180_000);
   
   const catalog = new ProductsPage(screen);
   const produs = new ProductDetailsPage(screen);
@@ -112,4 +112,75 @@ test('Userul poate adauga trei bucati din acelasi produs', async ({ screen }) =>
     await expect(cos.pretProdus(pretAsteptat)).toBeVisible();
     await expect(cos.cantitateProdus()).toHaveText('3');
   });
+});
+
+
+test('Userul poate adauga doua produse diferite in cos', async ({ screen }) => {
+  
+  const catalog = new ProductsPage(screen);
+  const produs = new ProductDetailsPage(screen);
+  const cos = new CartPage(screen);
+
+  await allure.description(
+    'Pornind de la un cos gol, adauga cate o bucata din doua produse ' +
+    'diferite si verifica prezenta si cantitatea fiecaruia.'
+  );
+  await allure.feature('Cos cumparaturi');
+  await allure.story('Adaugare doua produse diferite');
+  await allure.severity('critical');
+
+  await expect(catalog.titluCatalog()).toBeVisible();
+
+  const primulNume = await catalog.titluProdus(0).getText();
+  const alDoileaNume = await catalog.titluProdus(2).getText();
+
+  expect(primulNume).not.toBe(alDoileaNume);
+
+  await allure.step('Adauga primul produs cu cantitatea 1', async () => {
+    await catalog.deschideProdus(0);
+    await expect(produs.cantitateProdus()).toHaveText('1');
+    await produs.adaugaInCos();
+  });
+
+  await allure.step('Revine la catalog', async () => {
+    await produs.revinoLaCatalog();
+    await expect(catalog.titluCatalog()).toBeVisible();
+  });
+
+  await allure.step('Adauga al treilea produs cu cantitatea 1', async () => {
+    await catalog.deschideProdus(2);
+    await expect(produs.cantitateProdus()).toHaveText('1');
+    await produs.adaugaInCos();
+  });
+ 
+  await allure.step('Deschide cosul', async () => {
+    await cos.deschideCosul();
+  });
+
+  await allure.step('Verifica primul produs din cos', async () => {
+    await expect(cos.numeProdus(primulNume)).toBeVisible();
+    await expect(cos.cantitateProdus(0)).toHaveText('1');
+  });
+
+  await allure.step('Deruleaza pana la al doilea produs', async () => {
+    const cantitateAlDoileaProdus = cos.cantitateProdus(1);
+    const numarMaximDerulari = 5;
+    
+    for (let i = 0; i < numarMaximDerulari; i++) {
+      if (await cantitateAlDoileaProdus.isVisible()) {
+        break;
+      }
+
+      await cos.deruleazaCosul();
+    }
+    
+    await expect(cos.numeProdus(alDoileaNume)).toBeVisible();
+    await expect(cantitateAlDoileaProdus).toHaveText('1');
+    
+  });
+
+  await allure.step('Verifica numarul total de produse', async () => {
+    await expect(cos.nrProduse()).toHaveText('2 Items');
+  });
+
 });

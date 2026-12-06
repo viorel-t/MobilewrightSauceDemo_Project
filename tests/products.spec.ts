@@ -238,7 +238,7 @@ test('Sortare dupa pret crescator verifica primele doua produse', async ({ scree
 
 
 test('Derularea catalogului afiseaza produse din afara ecranului', async ({ screen }) => {
-  test.setTimeout(180_000);
+  //test.setTimeout(180_000);
   
   const catalog = new ProductsPage(screen);
   const numeProdus = 'Test.allTheThings() T-Shirt (purple)';
