@@ -12,7 +12,7 @@ test('Cosul fara produse afiseaza mesajul de cos gol', async ({ screen }) => {
     'Verifica daca la deschiderea cosului fara produse ' +
     'se afiseaza mesajul corespunzator.'
   );
-  await allure.feature('Cos de cumparaturi');
+  await allure.feature('Cos cumparaturi');
   await allure.story('Cos gol');
   await allure.severity('normal');
   await allure.tag('smoke');
@@ -41,7 +41,7 @@ test('Produsul adaugat apare in cos cu nume si pret corect', async ({ screen }) 
     'Pornind de la cosul gol, adauga al treilea produs cu cantitatea 1 ' +
     'si verifica numele si pretul afisate in cos.'
   );
-  await allure.feature('Cos de cumparaturi');
+  await allure.feature('Cos cumparaturi');
   await allure.story('Adaugare produs');
   await allure.severity('critical');
   await allure.tag('smoke');

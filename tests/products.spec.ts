@@ -272,3 +272,29 @@ test('Derularea catalogului afiseaza produse din afara ecranului', async ({ scre
     await expect(produsCautat).toBeVisible();
   });
 });
+
+
+test('Se deschid din catalog detaliile celui de-al doilea produs', async ({ screen }) => {
+  // Produs: "Sauce Labs Backpack (green)"
+  // al doilea produs la sortarea activa Name-Ascending
+  // La selectarea acestuia se produce inchiderea aplicatiei.
+  
+  const catalog = new ProductsPage(screen);
+  const produs = new ProductDetailsPage(screen);
+
+  await allure.description(
+    'Imediat dupa lansarea aplicatiei, deschid al doilea produs ' +
+    '*(Sauce Labs Backpack (green))* ' +
+    'din catalog si verific afisarea detaliilor.'
+  );
+  await allure.feature('Catalog produse');
+  await allure.story('Detalii produs');
+  await allure.severity('critical');
+
+  await expect(catalog.titluCatalog()).toBeVisible();
+
+  await allure.step('Deschid al doilea produs', async () => {
+    await catalog.deschideProdus(1);
+    await expect(produs.butonAdaugaInCos()).toBeVisible();
+  });
+});
