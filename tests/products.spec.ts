@@ -287,6 +287,11 @@ test('Se deschid din catalog detaliile celui de-al doilea produs', async ({ scre
     '*(Sauce Labs Backpack (green))* ' +
     'din catalog si verific afisarea detaliilor.'
   );
+  await allure.link(
+    'https://github.com/viorel-t/MobilewrightSauceDemo_Project/issues/1#issue-6933292676',
+    'Bug: inchidere aplicatie la selectarea produsului',
+    'issue',
+  );
   await allure.feature('Catalog produse');
   await allure.story('Detalii produs');
   await allure.severity('critical');

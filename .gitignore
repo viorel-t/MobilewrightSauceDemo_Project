@@ -8,6 +8,11 @@ node_modules/
 /allure-results/
 /allure-report/
 
+# Loguri de eroare
+crash.log
+crash-*.log
+crash-*.txt
+
 # Aplicatia Android descarcata
 /apps/*.apk
 
