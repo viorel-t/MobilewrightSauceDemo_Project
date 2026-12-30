@@ -284,7 +284,7 @@ test('Se deschid din catalog detaliile celui de-al doilea produs', async ({ scre
 
   await allure.description(
     'Imediat dupa lansarea aplicatiei, deschid al doilea produs ' +
-    '*(Sauce Labs Backpack (green))* ' +
+    '**(Sauce Labs Backpack (green))** ' +
     'din catalog si verific afisarea detaliilor.'
   );
   await allure.link(

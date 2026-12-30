@@ -184,3 +184,63 @@ test('Userul poate adauga doua produse diferite in cos', async ({ screen }) => {
   });
 
 });
+
+
+test('Cresterea cantitatii din cos actualizeaza totalul', async ({ screen }) => {
+  const catalog = new ProductsPage(screen);
+  const produs = new ProductDetailsPage(screen);
+
+  await allure.description(
+    'Verifica daca marirea cantitatii unui produs din cos de la 1 la 2 ' +
+    'actualizeaza cantitatea, numarul total de bucati si pretul total.',
+  );
+  await allure.feature('Cos cumparaturi');
+  await allure.story('Modificarea cantitatii');
+  await allure.severity('normal');
+  await allure.tag('regression');
+
+  const cantitate = screen
+    .getByTestId('com.saucelabs.mydemoapp.android:id/noTV')
+    .nth(0);
+
+  const butonPlus = screen
+    .getByTestId('com.saucelabs.mydemoapp.android:id/plusIV')
+    .nth(0);
+
+  const numarTotalBucati = screen
+    .getByTestId('com.saucelabs.mydemoapp.android:id/itemsTV');
+
+  const pretTotal = screen
+    .getByTestId('com.saucelabs.mydemoapp.android:id/totalPriceTV');
+
+  await allure.step('Adauga primul produs in cos', async () => {
+    await catalog.deschideProdus();
+    await produs.butonAdaugaInCos().tap();
+  });
+
+  await allure.step('Deschide cosul', async () => {
+    await screen
+      .getByTestId('com.saucelabs.mydemoapp.android:id/cartIV')
+      .tap();
+
+    await expect(
+      screen.getByText('My Cart', { exact: true }),
+    ).toBeVisible();
+  });
+
+  await allure.step('Verifica valorile initiale', async () => {
+    await expect(cantitate).toHaveText('1');
+    await expect(numarTotalBucati).toHaveText(/^1\s+Items?$/i);
+    await expect(pretTotal).toHaveText(/^\$\s*29\.99$/);
+  });
+
+  await allure.step('Creste cantitatea cu o bucata', async () => {
+    await butonPlus.tap();
+  });
+
+  await allure.step('Verificare actualizarea cantitatii si totalului', async () => {
+    await expect(cantitate).toHaveText('2');
+    await expect(numarTotalBucati).toHaveText(/^2\s+Items?$/i);
+    await expect(pretTotal).toHaveText(/^\$\s*59\.98$/);
+  });
+});
