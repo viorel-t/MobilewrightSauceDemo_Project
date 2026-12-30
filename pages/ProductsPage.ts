@@ -64,4 +64,14 @@ export class ProductsPage {
     await this.screen.swipe('up');
   }
 
+  async deschideCatalogDinMeniu() {
+  await this.screen
+    .getByTestId('com.saucelabs.mydemoapp.android:id/menuIV')
+    .tap();
+
+  await this.screen
+    .getByText('Catalog', { exact: true })
+    .tap();
+  }
+
 }

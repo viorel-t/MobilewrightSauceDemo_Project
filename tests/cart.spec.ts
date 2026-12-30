@@ -304,3 +304,69 @@ test('Scaderea cantitatii de la unu goleste cosul', async ({ screen }) => {
     await expect(cos.cantitateProdus()).not.toBeVisible();
   });
 });
+
+
+test('Totalul cosului este corect pentru produse diferite', async ({ screen }) => {
+  const catalog = new ProductsPage(screen);
+  const produs = new ProductDetailsPage(screen);
+  const cos = new CartPage(screen);
+
+  const primulNume = 'Sauce Labs Backpack';
+  const alDoileaNume = 'Sauce Labs Backpack (orange)';
+
+  await allure.description(
+    'Verifica totalul pentru doua bucati din primul produs si o bucata ' +
+    'din al doilea produs, fiecare avand pretul de 29.99.',
+  );
+  await allure.feature('Cos cumparaturi');
+  await allure.story('Calcularea totalului');
+  await allure.severity('critical');
+  await allure.tag('regression');
+
+  await allure.step('Adauga doua bucati din primul produs', async () => {
+    await catalog.deschideProdus(0);
+
+    await expect(produs.numeProdus(primulNume)).toBeVisible();
+    await expect(produs.cantitateProdus()).toHaveText('1');
+
+    await produs.maresteCantitatea();
+    await expect(produs.cantitateProdus()).toHaveText('2');
+
+    await produs.adaugaInCos();
+  });
+
+  await allure.step('Revine la catalog si cauta produsul portocaliu', async () => {
+    await produs.revinoLaCatalog();
+    await expect(catalog.titluCatalog()).toBeVisible();
+
+    const alDoileaProdus = catalog.produsDupaNume(alDoileaNume);
+
+    for (let incercare = 0; incercare < 6; incercare++) {
+      if (await alDoileaProdus.isVisible()) {
+        break;
+      }
+
+      await catalog.deruleazaCatalogul();
+    }
+
+    await expect(alDoileaProdus).toBeVisible();
+    await catalog.deschideProdus(2);
+  });
+
+  await allure.step('Adauga o bucata din produsul portocaliu', async () => {
+    await expect(produs.numeProdus(alDoileaNume)).toBeVisible();
+    await expect(produs.cantitateProdus()).toHaveText('1');
+
+    await produs.adaugaInCos();
+  });
+
+  await allure.step('Deschide cosul', async () => {
+    await cos.deschideCosul();
+    await expect(cos.titluCos()).toBeVisible();
+  });
+
+  await allure.step('Verifica trei bucati si totalul de 89.97', async () => {
+    await expect(cos.nrTotalBucati()).toHaveText(/^3\s+Items?$/i);
+    await expect(cos.pretTotal()).toHaveText(/^\$\s*89\.97$/);
+  });
+});
