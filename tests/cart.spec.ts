@@ -269,3 +269,38 @@ test('Scaderea cantitatii din cos actualizeaza totalul', async ({ screen }) => {
     await expect(cos.pretTotal()).toHaveText(/^\$\s*29\.99$/);
   });
 });
+
+
+test('Scaderea cantitatii de la unu goleste cosul', async ({ screen }) => {
+  const catalog = new ProductsPage(screen);
+  const produs = new ProductDetailsPage(screen);
+  const cos = new CartPage(screen);
+
+  await allure.description(
+    'Verifica daca apasarea butonului minus pentru singurul produs ' +
+    'din cos, cu cantitatea 1, elimina produsul si afiseaza cosul gol.',
+  );
+  await allure.feature('Cos cumparaturi');
+  await allure.story('Modificarea cantitatii');
+  await allure.severity('normal');
+  await allure.tag('regression');
+
+  await allure.step('Adauga un produs si deschide cosul', async () => {
+    await catalog.deschideProdus();
+    await produs.butonAdaugaInCos().tap();
+
+    await cos.deschideCosul();
+    await expect(cos.titluCos()).toBeVisible();
+    await expect(cos.cantitateProdus()).toHaveText('1');
+  });
+
+  await allure.step('Scade cantitatea de la unu la zero', async () => {
+    await cos.scadeCantitatea();
+  });
+
+  await allure.step('Verifica afisarea cosului gol', async () => {
+    await expect(cos.mesajCosGol()).toBeVisible();
+
+    await expect(cos.cantitateProdus()).not.toBeVisible();
+  });
+});
