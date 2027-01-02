@@ -38,3 +38,38 @@ test('Autentificarea cu date valide deschide catalogul', async ({ screen }) => {
     await expect(login.butonLogin()).not.toBeVisible();
   });
 });
+
+
+test('Autentificarea cu parola incorecta este respinsa', async ({ screen }) => {
+  const login = new LoginPage(screen);
+
+  await allure.description(
+    'Verifica daca autentificarea cu un utilizator valid si o parola ' +
+    'incorecta este respinsa, cu afisarea unui mesaj de eroare.',
+  );
+  await allure.feature('Autentificare');
+  await allure.story('Parola incorecta');
+  await allure.severity('critical');
+  await allure.tag('regression');
+
+  await allure.step('Deschide formularul de logare', async () => {
+    await login.deschide();
+
+    await expect(login.campUtilizator()).toBeVisible();
+    await expect(login.campParola()).toBeVisible();
+  });
+
+  await allure.step('Completeaza utilizatorul valid si parola incorecta', async () => {
+    await login.completeazaDate('bod@example.com', 'parola-gresita');
+  });
+
+  await allure.step('Trimite formularul de logare', async () => {
+    await login.autentificare();
+  });
+
+  await allure.step('Verifica respingerea autentificarii', async () => {
+    await expect(login.mesajEroareAutentificare()).toBeVisible();
+    await expect(login.campUtilizator()).toBeVisible();
+    await expect(login.butonLogin()).toBeVisible();
+  });
+});

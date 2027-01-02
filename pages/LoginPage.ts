@@ -37,4 +37,12 @@ export class LoginPage {
   async autentificare() {
     await this.butonLogin().tap();
   }
+
+  mesajEroareAutentificare() {
+  return this.screen.getByText(
+    'Provided credentials do not match any user in this service.',
+    { exact: true }
+  );
+  }
+  
 }
